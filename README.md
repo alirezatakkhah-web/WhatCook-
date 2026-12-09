@@ -1,2 +1,60 @@
-# WhatCook-
-WhatCook AI is an AI-powered recipe recommendation platform that helps users discover delicious meals based on the ingredients they already have. Simply enter 3 to 5 main ingredients, and let AI generate personalized recipes with clear instructions preparation times, and useful cooking tips. Reduce food waste, save time, and make cooking easier
+# WhatCook AI
+
+پلتفرم پیشنهاد غذا بر اساس مواد اولیه موجود در آشپزخانه، با رابط فارسی و راست‌به‌چپ.
+
+## امکانات نسخه اولیه
+- انتخاب ۳ تا ۵ ماده اولیه
+- جست‌وجو و پیشنهاد خودکار مواد
+- فیلتر سبک غذا، زمان، وعده و تعداد نفرات
+- پیشنهاد غذا و صفحه جزئیات دستور پخت
+- علاقه‌مندی‌ها با ذخیره محلی مرورگر
+- حالت روشن و تاریک
+- حالت Demo بدون نیاز به API
+- اتصال اختیاری PHP به OpenAI Responses API
+
+## اجرای سریع نسخه Demo
+فایل `index.html` را مستقیماً در مرورگر باز کنید. در این حالت برنامه از داده‌های نمونه استفاده می‌کند و نیازی به نصب یا سرور ندارد.
+
+## اجرای نسخه متصل به هوش مصنوعی
+PHP و افزونه cURL و mbstring لازم است.
+
+1. پوشه پروژه را روی هاست دارای PHP 8.1+ قرار دهید.
+2. متغیرهای محیطی زیر را روی سرور تنظیم کنید:
+   - `OPENAI_API_KEY`: کلید محرمانه API
+   - `OPENAI_MODEL`: مدل مورد استفاده (پیش‌فرض `gpt-4.1-mini`)
+   - `WHATCOOK_ALLOWED_ORIGIN`: دامنه مجاز Frontend در صورت جداسازی دامنه‌ها
+3. مطمئن شوید مسیر `api/recipes.php` از مرورگر قابل دسترسی است.
+4. سایت را از طریق وب‌سرور اجرا کنید؛ PHP با بازکردن مستقیم فایل HTML روی کامپیوتر اجرا نمی‌شود.
+
+در اجرای یکپارچه، وقتی Frontend و Backend روی یک هاست باشند، مسیر نسبی `api/recipes.php` کار می‌کند. اگر Frontend روی GitHub Pages باشد، باید در `assets/js/app.js` آدرس درخواست را به URL کامل Backend تغییر دهید و CORS را روی سرور Backend محدود به دامنه دقیق GitHub Pages کنید.
+
+## GitHub Pages و PHP
+GitHub Pages فقط فایل‌های استاتیک را میزبانی می‌کند و PHP را اجرا نمی‌کند. بنابراین:
+- Frontend (فایل‌های HTML/CSS/JS) را می‌توان روی GitHub Pages منتشر کرد.
+- Backend PHP باید روی هاست PHP یا سرویس سازگار دیگری میزبانی شود.
+- هرگز `OPENAI_API_KEY` را در JavaScript، HTML یا مخزن عمومی GitHub قرار ندهید.
+
+## تنظیم CORS
+اگر Backend و Frontend روی دو دامنه متفاوت هستند، مقدار `WHATCOOK_ALLOWED_ORIGIN` را برابر origin دقیق Frontend قرار دهید؛ مثلاً `https://example.github.io`. از `*` برای API دارای کلید یا اطلاعات کاربر استفاده نکنید. در صورت نیاز، هدرهای preflight و OPTIONS را نیز در تنظیمات وب‌سرور مدیریت کنید.
+
+## نکات مهم
+- حالت Demo دستورها و امتیاز تطابق نمونه تولید می‌کند و پاسخ هوش مصنوعی واقعی نیست.
+- مقادیر تغذیه‌ای در پاسخ AI تخمینی‌اند و جایگزین محاسبه تخصصی تغذیه نیستند.
+- قابلیت حساب کاربری و ذخیره ابری در این نسخه فعال نشده؛ علاقه‌مندی‌ها در `localStorage` مرورگر ذخیره می‌شوند.
+- پیش از انتشار عمومی، محدودیت نرخ درخواست، احراز هویت، ثبت رخدادهای امنیتی و سیاست حریم خصوصی را متناسب با سرویس میزبانی اضافه کنید.
+
+## ساختار
+```text
+whatcook-ai/
+├── index.html
+├── assets/
+│   ├── css/style.css
+│   └── js/app.js
+├── api/recipes.php
+├── config/config.example.php
+├── includes/
+├── database/schema.sql
+├── .env.example
+├── .gitignore
+└── README.md
+```

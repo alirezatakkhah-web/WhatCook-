@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <meta name="description" content="با مواد اولیه‌ای که در خانه داری، پیشنهاد غذا و دستور پخت هوشمند دریافت کن.">
+  <title>WhatCook AI | امروز چی بپزم؟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="WhatCook AI صفحه اصلی">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>whatcook<span class="brand-ai">.ai</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="ناوبری اصلی">
+      <a class="active" href="#discover">کشف غذا</a>
+      <a href="#how">چطور کار می‌کند؟</a>
+      <a href="#saved">علاقه‌مندی‌ها <span id="savedCount" class="nav-count">۰</span></a>
+    </nav>
+    <div class="top-actions">
+      <span class="demo-status"><i></i> نسخه آزمایشی</span>
+      <button class="icon-btn" id="themeToggle" aria-label="تغییر حالت نمایش" title="تغییر تم">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✦</span> آشپزی، ساده‌تر از همیشه</div>
+        <h1>امروز چی <span>بپزم؟</span></h1>
+        <p class="hero-subtitle">مواد اولیه‌ای که داری رو بهمون بگو؛ ما با کمک هوش مصنوعی، خوشمزه‌ترین انتخاب‌ها رو پیدا می‌کنیم.</p>
+        <div class="hero-proof">
+          <div class="avatar-stack"><span>🥑</span><span>🍅</span><span>🥕</span></div>
+          <span>از مواد ساده، ایده‌های خوشمزه بساز</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="تصویر تزئینی غذا">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-plate"><div class="plate-food">🥗</div></div>
+        <span class="float-tag tag-one">تازه و خوشمزه <b>✦</b></span>
+        <span class="float-tag tag-two">پیشنهاد هوشمند <b>✧</b></span>
+        <span class="leaf leaf-one">✿</span><span class="leaf leaf-two">✦</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><span class="step-label">مرحله ۱ از ۲</span><h2>توی آشپزخونه چی داری؟</h2><p>۳ تا ۵ ماده اولیه اصلی رو انتخاب کن.</p></div>
+        <div class="step-progress"><span class="progress-active"></span><span></span></div>
+      </div>
+
+      <div class="ingredient-panel">
+        <div class="input-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="ingredientInput" type="text" autocomplete="off" placeholder="مثلاً مرغ، قارچ، سیب‌زمینی..." aria-label="جست‌وجوی مواد اولیه">
+          <button id="addIngredient" class="add-btn" type="button">افزودن <span>＋</span></button>
+          <div id="suggestions" class="suggestions hidden"></div>
+        </div>
+        <div class="quick-label"><span>انتخاب سریع</span><span class="muted">برای افزودن کلیک کن</span></div>
+        <div class="quick-ingredients" id="quickIngredients">
+          <button class="quick-chip" data-item="مرغ">🍗 مرغ</button>
+          <button class="quick-chip" data-item="تخم‌مرغ">🥚 تخم‌مرغ</button>
+          <button class="quick-chip" data-item="سیب‌زمینی">🥔 سیب‌زمینی</button>
+          <button class="quick-chip" data-item="قارچ">🍄 قارچ</button>
+          <button class="quick-chip" data-item="گوجه‌فرنگی">🍅 گوجه‌فرنگی</button>
+          <button class="quick-chip" data-item="برنج">🍚 برنج</button>
+          <button class="quick-chip" data-item="پنیر">🧀 پنیر</button>
+          <button class="quick-chip" data-item="اسفناج">🥬 اسفناج</button>
+        </div>
+        <div class="selected-area">
+          <div class="selected-title"><span>مواد انتخاب‌شده</span><span id="ingredientCounter" class="counter">۰ از ۵</span></div>
+          <div id="selectedIngredients" class="selected-ingredients">
+            <div class="empty-selection"><span>＋</span> مواد اولیه‌ات رو اینجا اضافه کن</div>
+          </div>
+          <div class="selection-footer"><span id="selectionHint">حداقل ۳ ماده اولیه انتخاب کن تا شروع کنیم.</span><button id="clearIngredients" class="text-button" type="button">پاک کردن همه</button></div>
+        </div>
+      </div>
+
+      <div class="preferences">
+        <div class="pref-heading"><div><span class="step-label">مرحله ۲ از ۲</span><h2>چه غذایی بیشتر می‌چسبه؟</h2></div><span class="optional-badge">اختیاری</span></div>
+        <div class="pref-grid">
+          <label class="field"><span>سبک غذا</span><select id="foodStyle"><option value="فرقی ندارد">فرقی ندارد</option><option>ایرانی</option><option>فرنگی</option><option>فست‌فود</option><option>گیاهی</option><option>سنتی</option></select></label>
+          <label class="field"><span>زمان آماده‌سازی</span><select id="timeLimit"><option value="فرقی ندارد">فرقی ندارد</option><option value="۱۵ دقیقه">حداکثر ۱۵ دقیقه</option><option value="۳۰ دقیقه">حداکثر ۳۰ دقیقه</option><option value="۶۰ دقیقه">حداکثر ۶۰ دقیقه</option></select></label>
+          <label class="field"><span>وعده غذایی</span><select id="mealType"><option>فرقی ندارد</option><option>صبحانه</option><option>ناهار</option><option>شام</option><option>میان‌وعده</option></select></label>
+          <label class="field"><span>تعداد نفرات</span><select id="servings"><option value="۱">۱ نفر</option><option value="۲" selected>۲ نفر</option><option value="۳">۳ نفر</option><option value="۴">۴ نفر</option><option value="۵">۵ نفر</option><option value="۶">۶ نفر</option></select></label>
+        </div>
+        <div class="diet-row">
+          <span>ترجیح غذایی</span>
+          <div class="diet-options" id="dietOptions">
+            <button class="diet-chip active" data-diet="معمولی">همه‌چیزخوار</button>
+            <button class="diet-chip" data-diet="کم‌کالری">کم‌کالری</button>
+            <button class="diet-chip" data-diet="پروتئینی">پروتئینی</button>
+            <button class="diet-chip" data-diet="گیاه‌خواری">گیاه‌خواری</button>
+          </div>
+        </div>
+        <label class="field allergy-field"><span>حساسیت یا محدودیت غذایی <small>(در صورت وجود)</small></span><input id="allergies" type="text" placeholder="مثلاً حساسیت به بادام‌زمینی، عدم مصرف گلوتن..."></label>
+        <button id="generateBtn" class="generate-btn" type="button" disabled><span class="btn-spark">✦</span><span>با این مواد چی بپزم؟</span><span class="btn-arrow">←</span></button>
+        <p class="privacy-note"><span>♧</span> مواد اولیه‌ات فقط برای ساخت پیشنهاد غذا استفاده می‌شن.</p>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="results-heading"><div><span class="step-label">پیشنهادهای مخصوص تو</span><h2>این غذاها رو می‌تونی درست کنی <span>✦</span></h2><p id="resultsSubtitle">بر اساس مواد اولیه انتخاب‌شده</p></div><button id="newSearch" class="outline-btn">جست‌وجوی جدید ↻</button></div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+
+    <section id="saved" class="saved-section">
+      <div class="section-heading compact"><div><span class="step-label">برای بعداً</span><h2>غذاهای محبوبت</h2><p>دستورهایی که دوست داشتی، اینجا می‌مونن.</p></div></div>
+      <div id="savedGrid" class="saved-grid"><div class="saved-empty">هنوز غذایی ذخیره نکردی. قلب غذاهای موردعلاقه‌ات رو بزن. ♡</div></div>
+    </section>
+
+    <section id="how" class="how-section">
+      <div class="how-intro"><span class="step-label">آشپزی هوشمند</span><h2>از مواد ساده تا یک<br><span>وعده‌ی خوشمزه</span></h2><p>لازم نیست دستورهای پیچیده رو زیرورو کنی. فقط چیزهایی که داری رو وارد کن.</p></div>
+      <div class="how-steps"><div class="how-step"><span class="how-icon">🥬</span><b>مواد رو انتخاب کن</b><p>۳ تا ۵ ماده اصلی از یخچال و کابینتت.</p><i>۰۱</i></div><div class="how-step"><span class="how-icon">✦</span><b>پیشنهاد بگیر</b><p>هوش مصنوعی ترکیب‌های مناسب رو پیدا می‌کنه.</p><i>۰۲</i></div><div class="how-step"><span class="how-icon">🍲</span><b>با خیال راحت بپز</b><p>دستور مرحله‌به‌مرحله رو دنبال کن و لذت ببر.</p><i>۰۳</i></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>whatcook<span class="brand-ai">.ai</span></span></a><span>با عشق به غذا و کمی هوش مصنوعی ساخته شده. <b>♥</b></span><span class="footer-note">نسخه اولیه · ۲۰۲۶</span></footer>
+
+  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="recipe-dialog">
+      <button class="modal-close" id="closeModal" aria-label="بستن">×</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
